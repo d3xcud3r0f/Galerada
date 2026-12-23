@@ -1,0 +1,84 @@
+# Galerada
+
+[Español](README.md) · **English**
+
+Native macOS editor and viewer for Markdown (`.md`) and LaTeX (`.tex`). You write on the left and see the
+typeset result on the right, like a printer's galley proof (*galerada* in Spanish). Works offline.
+
+> The app's interface and its manual are in Spanish.
+
+![Galerada overview: editor, preview, Insert and Go to menus, PDF and plain-text modes](images/vision-general-en.png)
+
+- **Editor with side-by-side preview:** the preview updates as you type and both panes scroll together.
+  Syntax colors, line numbers, find and replace, and a section outline.
+- **Insert and Go to menus** (*Insertar*, *Ir a*), for both formats. Insert creates the LaTeX document or
+  changes its class; it applies font, size, color, headings, lists, tables, formulas, figures, code by
+  language or callouts, and adds any missing `\usepackage`. Go to jumps to sections, figures, tables,
+  formulas, code, labels or to-dos.
+- **Full LaTeX:** completion of commands, environments, `\ref` and `\cite`. The exact PDF from your TeX,
+  recompiled automatically, with two-way SyncTeX. Errors take you to their line.
+- **Encodings:** UTF-8, UTF-16, Windows-1252, Mac OS Roman and more. Repairs garbled text
+  (&Atilde;&iexcl; → á) and keeps the original encoding on save.
+- **Formulas you can copy:** they paste as Unicode (`E = mc²`), and there is a plain-text mode.
+- **Safe with other people's files:** no scripts, no downloads, and TeX runs sandboxed.
+
+## Download
+
+**[Latest release](https://github.com/d3xcud3r0f/Galerada/releases/latest)**: download `Galerada-<version>.dmg`.
+
+| Mac | System |
+|---|---|
+| Apple silicon (M1 and later) | macOS 15 Sequoia or later |
+| Intel | macOS 15 Sequoia to macOS 26 Tahoe, the last release Apple makes for Intel |
+
+The LaTeX PDF needs a TeX distribution: [MacTeX](https://tug.org/mactex/) or BasicTeX
+(`brew install --cask basictex`). Markdown and the LaTeX preview work without it.
+
+## Install
+
+1. Open the `.dmg` and drag **Galerada** onto the **Applications** folder (the link is named
+   *Aplicaciones*).
+2. Open Galerada from Applications. The first time, macOS blocks it (see below).
+
+### First launch: “Galerada” Not Opened
+
+Galerada is not signed with an Apple developer certificate, so macOS does not open it directly the
+first time. You only need to allow it once:
+
+1. Open Galerada. When macOS says it was not opened, click **Done** (not “Move to Trash”).
+2. Go to **System Settings > Privacy & Security**. Near the bottom it says “Galerada” was blocked…:
+   click **Open Anyway** and enter your password.
+3. Open Galerada again and confirm with **Open Anyway**.
+
+The same from Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Galerada.app
+```
+
+### Verify the download
+
+Each release publishes the SHA-256 checksum of the `.dmg`. It must match the one this prints:
+
+```bash
+shasum -a 256 ~/Downloads/Galerada-*.dmg
+```
+
+## Manual
+
+The **[manual](MANUAL.md)**, in Spanish, covers editing, the modes, saving and encodings, keyboard
+shortcuts and common problems. It also opens from the app's Help menu (*Ayuda*).
+
+## Privacy
+
+Galerada sends no data anywhere and does not check for updates. Remote images in documents are
+blocked until you allow them, and scripts in documents never run.
+
+## Issues and suggestions
+
+Open an issue in the [Issues](https://github.com/d3xcud3r0f/Galerada/issues) tab, in English or Spanish.
+
+## License
+
+Free to use; the source code is not public. See [LICENSE.md](LICENSE.md). Includes third-party
+software under its own licenses: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

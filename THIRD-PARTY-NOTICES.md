@@ -1,6 +1,8 @@
-# Software de terceros
+# Software de terceros · Third-party software
 
 Galerada incluye estos componentes, cada uno con su licencia.
+
+Galerada includes these components, each under its own license.
 
 ## highlight.js
 

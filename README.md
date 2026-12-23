@@ -1,5 +1,7 @@
 # Galerada
 
+**Español** · [English](README.en.md)
+
 Editor y visor nativo de macOS para Markdown (`.md`) y LaTeX (`.tex`). Escribes a la izquierda y ves el
 resultado compuesto a la derecha, como en una galerada de imprenta. Funciona sin conexión.
 
