@@ -1,5 +1,7 @@
 # Manual de Galerada
 
+**Español** · [English](MANUAL.en.md)
+
 Galerada edita y muestra documentos Markdown y LaTeX. Muestra el resultado con formato mientras
 escribes y corrige los problemas de codificación. También entrega un texto limpio, listo para copiar o
 exportar. Al guardar, conserva la codificación, los finales de línea y la marca BOM del fichero: lo que
