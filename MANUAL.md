@@ -250,7 +250,8 @@ Pulsa el nombre de la codificación en la barra inferior:
   se confunden con fórmulas: «entre $5 y $10» se queda igual.
 - Cabecera YAML, que se muestra como una ficha al principio.
 - HTML incrustado, sin scripts.
-- Imágenes locales en los formatos de macOS y también en PDF.
+- Imágenes locales de la carpeta del documento o de su repositorio Git, en los formatos de macOS y
+  también en PDF.
 
 Los diagramas Mermaid se muestran como código.
 
@@ -342,10 +343,17 @@ La copia en UTF-8 respeta los comentarios, el código literal y las fórmulas.
 - Las imágenes remotas están bloqueadas, porque descargarlas revela que has abierto el documento. Cuando
   las hay, aparece la casilla «Cargar imágenes remotas» en la barra inferior; vale solo para esa ventana.
 - Los scripts de los documentos no se ejecutan nunca, tampoco al actualizar la vista mientras escribes.
-- Los enlaces web se abren en el navegador. Los enlaces a otros `.md` o `.tex` se abren en la app, y los
-  demás ficheros solo se señalan en Finder.
-- En modo PDF, TeX no tiene red ni puede lanzar otros programas mediante `\write18` ni escribir fuera de
-  su caché. Sí puede leer tus ficheros, así que revisa antes los documentos de origen dudoso.
+- Los enlaces web se abren en el navegador, también los del PDF. Los enlaces a otros `.md` o `.tex` se
+  abren en la app, y los demás ficheros solo se señalan en Finder: un enlace nunca ejecuta nada.
+- La vista solo muestra imágenes y ficheros incluidos (`\input`, `.bib`, `.sty`, listados) de la carpeta
+  del documento o de su repositorio Git, no de otras carpetas de tu disco. Si un documento LaTeX pide otros,
+  lo dice en los avisos.
+- Al copiar de la vista se copia lo que ves: un documento no puede colar otro texto.
+- En modo PDF, TeX no tiene red ni puede lanzar otros programas mediante `\write18`, abrir apps ni escribir fuera de
+  la carpeta de compilación del documento. Cada documento tiene sus propias cachés de TeX, que se vacían al
+  abrirlo, así que lo que deje uno no afecta a otro. De tu carpeta personal,
+  TeX solo lee la carpeta del documento o su repositorio Git, tus paquetes (`~/Library/texmf`) y tus
+  fuentes. Sí puede leer otros discos, así que revisa antes los documentos de origen dudoso.
 - Las guías del menú Ayuda son de solo lectura. Archivo > Duplicar crea una copia editable.
 
 ## Problemas frecuentes
@@ -358,6 +366,7 @@ La copia en UTF-8 respeta los comentarios, el código literal y las fórmulas.
 | «Guarda el documento para compilarlo» | Un documento nuevo necesita una carpeta: guárdalo con ⌘S |
 | «Este fichero es un fragmento sin `\begin{document}`» | Para el PDF, abre el documento principal |
 | «La compilación se ha detenido tras 2 minutos» | TeX no terminaba. Mira si hay un bucle en las macros |
+| El PDF no encuentra un fichero que sí existe | TeX no lee otras carpetas de tu carpeta personal, tampoco mediante enlaces simbólicos. Pon el fichero en la carpeta del documento o en su repositorio Git; los `.bib` y `.sty` comunes, en `~/Library/texmf` |
 | El primer PDF tarda | TeX está generando las fuentes; ocurre una sola vez |
 | Una fórmula aparece como código en rojo | KaTeX no la admite. Pasa el cursor para ver el motivo o usa ⌘2 |
 | Falta una imagen EPS | macOS ya no la interpreta. Conviértela a PDF o usa ⌘2 |

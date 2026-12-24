@@ -250,7 +250,8 @@ Click the encoding's name in the bottom bar:
   are not mistaken for formulas: “between $5 and $10” stays as it is.
 - A YAML header, shown as a card at the start.
 - Embedded HTML, without scripts.
-- Local images in the formats macOS reads, and also in PDF.
+- Local images from the document's folder or its Git repository, in the formats macOS reads, and also
+  in PDF.
 
 Mermaid diagrams are shown as code.
 
@@ -343,10 +344,17 @@ The UTF-8 copy leaves comments, verbatim code and formulas untouched.
   document has any, a **Load remote images** checkbox appears in the bottom
   bar; it applies only to that window.
 - Scripts in documents never run, not even when the preview refreshes as you type.
-- Web links open in the browser. Links to other `.md` or `.tex` files open in the app, and other files
-  are only revealed in Finder.
-- In PDF mode, TeX has no network access, cannot launch other programs through `\write18` and cannot
-  write outside its cache. It can read your files, so check documents of doubtful origin first.
+- Web links open in the browser, those in the PDF too. Links to other `.md` or `.tex` files open in the
+  app, and other files are only revealed in Finder: a link never runs anything.
+- The preview only shows images and included files (`\input`, `.bib`, `.sty`, listings) from the document's
+  folder or its Git repository, not from other folders of your disk. If a LaTeX document asks for others,
+  the warnings say so.
+- Copying from the preview copies what you see: a document cannot slip in other text.
+- In PDF mode, TeX has no network access, cannot launch other programs through `\write18`, cannot open apps and cannot
+  write outside the document's build folder. Each document has its own TeX caches, emptied when it is
+  opened, so nothing one leaves behind affects another. In your home folder, TeX only reads
+  the document's folder or its Git repository, your packages (`~/Library/texmf`) and your fonts. It can
+  still read other disks, so check documents of doubtful origin first.
 - The guides in the Help menu are read-only. **File > Duplicate** creates an editable copy.
 
 ## Common problems
@@ -359,6 +367,7 @@ The UTF-8 copy leaves comments, verbatim code and formulas untouched.
 | “Save the document to compile it” | A new document needs a folder: save it with ⌘S |
 | “This file is a fragment without `\begin{document}`” | For the PDF, open the main document |
 | “Compilation stopped after 2 minutes” | TeX did not finish. Check the macros for a loop |
+| The PDF cannot find a file that does exist | TeX does not read other folders in your home folder, not even through symbolic links. Put the file in the document's folder or its Git repository; shared `.bib` and `.sty` files, in `~/Library/texmf` |
 | The first PDF takes a while | TeX is generating its fonts; it happens only once |
 | A formula shows as red code | KaTeX does not support it. Hover over it to see why, or use ⌘2 |
 | An EPS image is missing | macOS no longer reads EPS. Convert it to PDF or use ⌘2 |

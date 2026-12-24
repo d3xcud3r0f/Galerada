@@ -25,8 +25,8 @@ resultado compuesto a la derecha, como en una galerada de imprenta. Funciona sin
 
 ## Descargar
 
-**[Descargar Galerada 2.1](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.1/Galerada-2.1.dmg)**
-(`Galerada-2.1.dmg`). Lo nuevo de cada versión, en [Novedades](CHANGELOG.md); todas las descargas,
+**[Descargar Galerada 2.2](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.2/Galerada-2.2.dmg)**
+(`Galerada-2.2.dmg`). Lo nuevo de cada versión, en [Novedades](CHANGELOG.md); todas las descargas,
 en [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
 | Equipo | Sistema |

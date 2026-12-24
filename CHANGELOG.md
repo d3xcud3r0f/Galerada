@@ -4,6 +4,16 @@
 
 Lo nuevo en cada versión, de la más reciente a la primera. La última se descarga desde el [README](README.md#descargar), y todas en [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
+## 2.2 · 24 de diciembre de 2026
+
+- Seguridad: cada documento LaTeX compila con sus propias cachés de TeX, que se vacían al abrirlo. Lo que deje uno no afecta a otro.
+- TeX ya no lee toda tu carpeta personal: solo la carpeta del documento o su repositorio Git, `~/Library/texmf` y tus fuentes. Si un documento usa ficheros de otra carpeta, muévelos a una de esas.
+- TeX no puede abrir ni controlar otras apps.
+- Los enlaces del PDF siguen las mismas reglas que los de la vista: web y correo se abren fuera, los `.md` y `.tex` en la app, y el resto de ficheros solo se señalan en Finder.
+- La vista solo muestra imágenes y ficheros incluidos (`\input`, `.bib`, `.sty`) de la carpeta del documento o de su repositorio Git.
+- Al copiar de la vista se copia lo que ves: un documento no puede colar otro texto ni imágenes remotas.
+- El límite de tamaño de los ficheros que incluye un documento vale también a través de enlaces simbólicos.
+
 ## 2.1 · 24 de diciembre de 2026
 
 - La interfaz, en español y en inglés: sigue el idioma del Mac (en inglés si es otro), y **Galerada > Ajustes…** permite elegir otro. Los textos de ejemplo de Insertar y la plantilla LaTeX siguen el idioma elegido.
