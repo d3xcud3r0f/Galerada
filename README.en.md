@@ -25,7 +25,9 @@ typeset result on the right, like a printer's galley proof (*galerada* in Spanis
 
 ## Download
 
-**[Latest release](https://github.com/d3xcud3r0f/Galerada/releases/latest)**: download `Galerada-<version>.dmg`.
+**[Download Galerada 2.1](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.1/Galerada-2.1.dmg)**
+(`Galerada-2.1.dmg`). What's new and earlier versions are in
+[Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
 | Mac | System |
 |---|---|
