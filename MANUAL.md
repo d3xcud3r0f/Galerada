@@ -7,6 +7,9 @@ escribes y corrige los problemas de codificación. También entrega un texto lim
 exportar. Al guardar, conserva la codificación, los finales de línea y la marca BOM del fichero: lo que
 no has tocado se queda byte a byte como estaba.
 
+> La interfaz sigue el idioma del Mac: español o inglés, y en inglés si el Mac está en otro idioma. Para
+> usar otro, elígelo en **Galerada > Ajustes…** y reinicia la app cuando lo pida.
+
 ## Abrir y crear documentos
 
 | Desde | Cómo |
@@ -89,8 +92,9 @@ documento. Al dejar el puntero sobre un elemento se ve lo que escribe.
   preámbulo, estés donde estés.
 - **Fuente y color:** en LaTeX, familia (`\textsf`, `\texttt`, `\textsc`…), tamaño (`{\small …}`) y color
   (`\textcolor`, `\colorbox`, `\definecolor`). En Markdown son etiquetas HTML con `style`, que la vista
-  respeta: color, fondo, fuente, tamaño, subrayado.
-- **Fuente del documento (LaTeX):** Latin Modern o todo sin serifa, con pdfLaTeX. Las fuentes de macOS
+  respeta: color, fondo, fuente, tamaño, subrayado. Las fuentes se llaman igual en todos los idiomas: Roman,
+  Sans Serif, Monospaced, Palatino…
+- **Fuente del documento (LaTeX):** Latin Modern o *Todo en Sans Serif*, con pdfLaTeX. Las fuentes de macOS
   (Palatino, Times New Roman, Georgia, Helvetica Neue, Avenir Next, Menlo para el código u otra por su
   nombre) añaden `fontspec` y `\setmainfont`, y la app compila entonces con XeLaTeX. Elegir otra fuente
   sustituye la línea `\setmainfont` en vez de añadir otra.

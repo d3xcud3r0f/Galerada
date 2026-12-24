@@ -5,7 +5,8 @@
 Native macOS editor and viewer for Markdown (`.md`) and LaTeX (`.tex`). You write on the left and see the
 typeset result on the right, like a printer's galley proof (*galerada* in Spanish). Works offline.
 
-> The app's interface is in Spanish; this page and the [manual](MANUAL.en.md) are in English.
+> The interface follows your Mac's language, English or Spanish (English for any other); **Galerada >
+> Settings…** can choose another.
 
 ![Galerada overview: editor, preview, Insert and Go to menus, PDF and plain-text modes](images/vision-general-en.png)
 
@@ -36,8 +37,7 @@ The LaTeX PDF needs a TeX distribution: [MacTeX](https://tug.org/mactex/) or Bas
 
 ## Install
 
-1. Open the `.dmg` and drag **Galerada** onto the **Applications** folder (the link is named
-   *Aplicaciones*).
+1. Open the `.dmg` and drag **Galerada** onto the **Applications** folder.
 2. Open Galerada from Applications. The first time, macOS blocks it (see below).
 
 ### First launch: “Galerada” Not Opened
@@ -67,7 +67,7 @@ shasum -a 256 ~/Downloads/Galerada-*.dmg
 ## Manual
 
 The **[manual](MANUAL.en.md)** covers editing, the modes, saving and encodings, keyboard shortcuts and
-common problems. The app's Help menu (*Ayuda*) opens it in Spanish.
+common problems. The app's Help menu opens it in the interface's language.
 
 ## Privacy
 

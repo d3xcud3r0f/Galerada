@@ -5,6 +5,9 @@
 Editor y visor nativo de macOS para Markdown (`.md`) y LaTeX (`.tex`). Escribes a la izquierda y ves el
 resultado compuesto a la derecha, como en una galerada de imprenta. Funciona sin conexión.
 
+> La interfaz sigue el idioma del Mac, español o inglés (en inglés si es otro); **Galerada > Ajustes…**
+> permite elegir otro.
+
 ![Visión general de Galerada: editor, vista, menús Insertar e Ir a, modos PDF y texto limpio](images/vision-general.png)
 
 - **Editor con vista al lado:** la vista se actualiza mientras escribes y los dos paneles se desplazan
@@ -34,7 +37,7 @@ El PDF de LaTeX necesita una distribución TeX: [MacTeX](https://tug.org/mactex/
 
 ## Instalar
 
-1. Abre el `.dmg` y arrastra **Galerada** a la carpeta **Aplicaciones**.
+1. Abre el `.dmg` y arrastra **Galerada** a la carpeta **Aplicaciones** (el enlace se llama *Applications*).
 2. Abre Galerada desde Aplicaciones. La primera vez, macOS la bloquea (ver abajo).
 
 ### La primera vez: «No se ha abierto Galerada»
