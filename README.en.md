@@ -25,8 +25,8 @@ typeset result on the right, like a printer's galley proof (*galerada* in Spanis
 
 ## Download
 
-**[Download Galerada 2.2](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.2/Galerada-2.2.dmg)**
-(`Galerada-2.2.dmg`). What changed in each version is in [What’s new](CHANGELOG.en.md); every
+**[Download Galerada 2.3](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.3/Galerada-2.3.dmg)**
+(`Galerada-2.3.dmg`). What changed in each version is in [What’s new](CHANGELOG.en.md); every
 download is in [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
 | Mac | System |
@@ -34,8 +34,23 @@ download is in [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 | Apple silicon (M1 and later) | macOS 15 Sequoia or later |
 | Intel | macOS 15 Sequoia to macOS 26 Tahoe, the last release Apple makes for Intel |
 
-The LaTeX PDF needs a TeX distribution: [MacTeX](https://tug.org/mactex/) or BasicTeX
-(`brew install --cask basictex`). Markdown and the LaTeX preview work without it.
+### What else you need to install
+
+| To use | You need |
+|---|---|
+| Markdown, with formulas and colored code | Nothing else |
+| The LaTeX preview and clean text | Nothing else |
+| The **LaTeX PDF** | A **TeX** distribution, free and installed separately |
+
+For the PDF, choose one:
+
+| Distribution | Size | What it brings | How to install it |
+|---|---|---|---|
+| **MacTeX** | Several GB | Almost every package, and Biber | [tug.org/mactex](https://tug.org/mactex/) or `brew install --cask mactex-no-gui` |
+| **BasicTeX** | About 400 MB | The basics: many documents will need more packages | [tug.org/mactex/morepackages.html](https://tug.org/mactex/morepackages.html) or `brew install --cask basictex` |
+
+If a document needs a missing package, Galerada names it and gives the commands to install it. The manual
+explains [how to install TeX, packages and Biber](MANUAL.en.md#installing-tex) step by step.
 
 ## Install
 

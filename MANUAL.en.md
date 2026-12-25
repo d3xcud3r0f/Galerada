@@ -62,11 +62,11 @@ update the preview.
 - **No automatic substitutions:** smart quotes, dashes and autocorrect are off so they do not break code.
   Turn them on in **Edit > Substitutions**.
 
-### LaTeX completion
+### Completion
 
 ![Completion of a reference](images/completado.png)
 
-The list appears by itself as you type:
+The list appears by itself as you type. In LaTeX:
 
 | When you type | It suggests |
 |---|---|
@@ -75,8 +75,20 @@ The list appears by itself as you type:
 | `\cite{`, `\citep{`, `\parencite{`… | The bibliography keys, also after a comma |
 | `\begin{` | Environments; accepting one adds the `\end` and leaves the cursor inside |
 
+In Markdown:
+
+| When you type | It suggests |
+|---|---|
+| ` ``` ` and a letter | The language of the code block |
+| `> [!` | Callouts: `NOTE`, `TIP`… |
+| `](#` | The headings of the document |
+| `](` and `![](` | The files in the document's folder; after `![](`, only images. Accepting a folder shows what it holds |
+| `[^` | The footnotes that already have text |
+| `\` and two letters, in a formula | LaTeX commands; after `\begin{`, environments |
+
 ↑ and ↓ choose, Return or Tab accept and Esc closes. If what you typed already matches a whole name,
-Return inserts a normal line break. ⌥⎋ opens the list by hand.
+Return inserts a normal line break. ⌥⎋ opens the list by hand; in ordinary Markdown text, it completes
+the word with the macOS dictionary.
 
 ### Inserting formatting
 
@@ -277,11 +289,7 @@ document's macros.
 
 ## PDF mode in detail
 
-It needs a TeX distribution. The lightest free option is BasicTeX:
-
-```bash
-brew install --cask basictex
-```
+It needs a TeX distribution: see [Installing TeX](#installing-tex).
 
 The engine is chosen automatically: the one `% !TEX program = …` names; otherwise LuaLaTeX when there is
 Lua code, XeLaTeX when `fontspec` or similar is used, and pdfLaTeX for the rest. BibTeX or Biber and the
@@ -294,6 +302,71 @@ If the file's encoding is wrongly declared, a corrected copy is compiled.
 
 Auxiliary files go to `~/Library/Caches/com.descudero.Galerada`, never to the document's folder. That
 cache can be deleted safely.
+
+### Installing TeX
+
+Only PDF mode needs it. Everything else works without installing anything.
+
+**1. Choose a distribution.** Both are free and ask for the administrator password:
+
+| Distribution | Size | When to choose it |
+|---|---|---|
+| MacTeX | Several GB | You do not want to think about packages: it brings almost all of them, and Biber |
+| BasicTeX | About 400 MB | You are short of space: it brings the basics, and you install the rest as needed |
+
+**2. Install it** in one of these two ways:
+
+- **With the installer:** download the `.pkg` of [MacTeX](https://tug.org/mactex/) or that of
+  [BasicTeX](https://tug.org/mactex/morepackages.html) and open it.
+- **With [Homebrew](https://brew.sh),** if you have it, using one of these two commands in the Terminal app:
+
+```bash
+brew install --cask mactex-no-gui
+brew install --cask basictex
+```
+
+**3. Check it.** Open a new Terminal window and type:
+
+```bash
+pdflatex --version
+```
+
+If it answers with a version, go back to Galerada and click **Retry**. Galerada looks for TeX in
+`/Library/TeX/texbin`, `/opt/homebrew/bin` and `/usr/local/bin`.
+
+### Installing missing packages
+
+With BasicTeX it is normal to see “X.sty is missing from your TeX installation”. Copy the commands
+Galerada shows into Terminal, for example:
+
+```bash
+sudo tlmgr update --self
+sudo tlmgr install multirow
+```
+
+The first one updates `tlmgr`, the package installer, which may otherwise refuse to install anything.
+
+`sudo` asks for your password, because the TeX folder belongs to the system; nothing shows as you type it.
+Then click **Retry**. LaTeX stops at the first missing package, so it may ask for another.
+
+| Situation | Command |
+|---|---|
+| The package is not named like the file | `tlmgr search --global --file /tikz.sty` says it is in `pgf` |
+| Install the most common ones at once | `sudo tlmgr install collection-latexrecommended collection-latexextra collection-fontsrecommended` |
+| A `babel` language is missing | `sudo tlmgr install collection-langspanish`, or that of your language |
+| You have no administrator password | `tlmgr init-usertree` once, and then `tlmgr --usermode install multirow` |
+
+### Installing Biber
+
+Documents with `biblatex` make their bibliography with Biber. MacTeX brings it; BasicTeX does not. If it is
+missing, the PDF has no bibliography and Galerada says so in the list of errors:
+
+```bash
+sudo tlmgr update --self
+sudo tlmgr install biber biblatex
+```
+
+Those that use `\bibliography` and `\bibliographystyle` work with BibTeX, which comes with both.
 
 ## Copy, export and print
 
@@ -321,8 +394,8 @@ The UTF-8 copy leaves comments, verbatim code and formulas untouched.
 
 | Shortcut | Action | Shortcut | Action |
 |---|---|---|---|
-| ⌘N | New Markdown document | ⌘1 | Preview |
-| ⌥⌘N | New LaTeX document | ⌘2 | PDF |
+| ⌘N | New Markdown file | ⌘1 | Preview |
+| ⌥⌘N | New LaTeX file | ⌘2 | PDF |
 | ⌘O | Open | ⌘3 | Plain Text |
 | ⌘S | Save | ⌘4 | Show or hide the editor |
 | ⇧⌘S | Duplicate | ⌥⌘4 | Show or hide the preview |
@@ -363,7 +436,9 @@ The UTF-8 copy leaves comments, verbatim code and formulas untouched.
 |---|---|
 | Garbled characters | In the bottom bar, Reopen With and another encoding |
 | “… can’t be written in …, so the file can’t be saved.” | Click Convert to UTF-8 in the warning |
-| “X.sty is missing from your TeX installation” | Run the `tlmgr` command the app shows and click **Retry**. It needs `sudo` only if the TeX Live folder belongs to root |
+| “pdflatex can’t be found” | There is no TeX: see [Installing TeX](#installing-tex) |
+| “X.sty is missing from your TeX installation” | Run the `tlmgr` commands the app shows and click **Retry**. More cases in [Installing missing packages](#installing-missing-packages) |
+| “Biber… is missing”, or the PDF has no bibliography | See [Installing Biber](#installing-biber) |
 | “Save the document to compile it” | A new document needs a folder: save it with ⌘S |
 | “This file is a fragment without `\begin{document}`” | For the PDF, open the main document |
 | “Compilation stopped after 2 minutes” | TeX did not finish. Check the macros for a loop |

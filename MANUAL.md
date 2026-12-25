@@ -60,11 +60,11 @@ actualizan la vista.
 - **Sin sustituciones automáticas:** las comillas, rayas y correcciones automáticas están apagadas para no
   estropear el código. Se activan en Edición > Sustituciones.
 
-### Autocompletado de LaTeX
+### Autocompletado
 
 ![Autocompletado de una referencia](images/completado.png)
 
-La lista aparece sola mientras escribes:
+La lista aparece sola mientras escribes. En LaTeX:
 
 | Al escribir | Propone |
 |---|---|
@@ -73,8 +73,20 @@ La lista aparece sola mientras escribes:
 | `\cite{`, `\citep{`, `\parencite{`… | Las claves de la bibliografía, también tras una coma |
 | `\begin{` | Entornos; al aceptar, añade el `\end` y deja el cursor dentro |
 
+En Markdown:
+
+| Al escribir | Propone |
+|---|---|
+| ` ``` ` y una letra | El lenguaje del bloque de código |
+| `> [!` | Los bloques destacados: `NOTE`, `TIP`… |
+| `](#` | Los títulos del documento |
+| `](` y `![](` | Los ficheros de la carpeta del documento; tras `![](`, solo imágenes. Al aceptar una carpeta, muestra lo que contiene |
+| `[^` | Las notas al pie que ya tienen texto |
+| `\` y dos letras, en una fórmula | Comandos de LaTeX; tras `\begin{`, entornos |
+
 ↑ y ↓ eligen, Intro o Tab aceptan y Esc cierra. Si lo escrito ya coincide con un nombre completo, Intro
-hace un salto de línea normal. ⌥⎋ abre la lista a mano.
+hace un salto de línea normal. ⌥⎋ abre la lista a mano; en el texto normal de Markdown, completa la
+palabra con el diccionario de macOS.
 
 ### Insertar formato
 
@@ -277,11 +289,7 @@ del documento principal.
 
 ## Modo PDF en detalle
 
-Necesita una distribución TeX. La opción libre más ligera es BasicTeX:
-
-```bash
-brew install --cask basictex
-```
+Necesita una distribución TeX: ver [Instalar TeX](#instalar-tex).
 
 El motor se elige solo: el que indique `% !TEX program = …`; si no, LuaLaTeX cuando hay código Lua,
 XeLaTeX cuando se usan `fontspec` o similares, y pdfLaTeX en el resto. BibTeX o Biber y las pasadas
@@ -294,6 +302,71 @@ Si la codificación del fichero está mal declarada, se compila una copia correg
 
 Los ficheros auxiliares van a `~/Library/Caches/com.descudero.Galerada`, nunca a la carpeta del
 documento. Esa caché se puede borrar sin riesgo.
+
+### Instalar TeX
+
+Solo hace falta para el modo PDF. Lo demás funciona sin instalar nada.
+
+**1. Elige una distribución.** Las dos son gratuitas y piden la contraseña de administrador:
+
+| Distribución | Tamaño | Cuándo conviene |
+|---|---|---|
+| MacTeX | Varios GB | Si no quieres preocuparte de los paquetes: trae casi todos, y Biber |
+| BasicTeX | Unos 400 MB | Si te falta espacio: trae lo básico, y el resto se instala según haga falta |
+
+**2. Instálala,** de una de estas dos formas:
+
+- **Con el instalador:** descarga el `.pkg` de [MacTeX](https://tug.org/mactex/) o el de
+  [BasicTeX](https://tug.org/mactex/morepackages.html) y ábrelo.
+- **Con [Homebrew](https://brew.sh/es/),** si lo tienes, con una de estas dos órdenes en la app Terminal:
+
+```bash
+brew install --cask mactex-no-gui
+brew install --cask basictex
+```
+
+**3. Compruébalo.** Abre una ventana nueva de Terminal y escribe:
+
+```bash
+pdflatex --version
+```
+
+Si responde con una versión, vuelve a Galerada y pulsa «Reintentar». Galerada busca TeX en
+`/Library/TeX/texbin`, `/opt/homebrew/bin` y `/usr/local/bin`.
+
+### Instalar paquetes que faltan
+
+Con BasicTeX es normal ver «Falta X.sty en tu instalación de TeX». Copia en Terminal las órdenes que
+muestra Galerada, por ejemplo:
+
+```bash
+sudo tlmgr update --self
+sudo tlmgr install multirow
+```
+
+La primera pone al día `tlmgr`, el instalador de paquetes, que sin eso puede negarse a instalar nada.
+
+`sudo` pide tu contraseña, porque la carpeta de TeX pertenece al sistema; al escribirla no se ve nada.
+Después, pulsa «Reintentar». LaTeX se detiene en el primer paquete que falta, así que puede pedirte otro.
+
+| Situación | Orden |
+|---|---|
+| El paquete no se llama como el fichero | `tlmgr search --global --file /tikz.sty` dice que está en `pgf` |
+| Instalar de una vez los más habituales | `sudo tlmgr install collection-latexrecommended collection-latexextra collection-fontsrecommended` |
+| Falta un idioma de `babel` | `sudo tlmgr install collection-langspanish`, o el de tu idioma |
+| No tienes contraseña de administrador | `tlmgr init-usertree` una vez, y luego `tlmgr --usermode install multirow` |
+
+### Instalar Biber
+
+Los documentos con `biblatex` hacen la bibliografía con Biber. MacTeX lo trae; BasicTeX, no. Si falta, el
+PDF sale sin bibliografía y Galerada lo dice en la lista de errores:
+
+```bash
+sudo tlmgr update --self
+sudo tlmgr install biber biblatex
+```
+
+Los que usan `\bibliography` y `\bibliographystyle` funcionan con BibTeX, que viene en las dos.
 
 ## Copiar, exportar e imprimir
 
@@ -321,8 +394,8 @@ La copia en UTF-8 respeta los comentarios, el código literal y las fórmulas.
 
 | Atajo | Acción | Atajo | Acción |
 |---|---|---|---|
-| ⌘N | Nuevo documento Markdown | ⌘1 | Vista |
-| ⌥⌘N | Nuevo documento LaTeX | ⌘2 | PDF |
+| ⌘N | Nuevo archivo Markdown | ⌘1 | Vista |
+| ⌥⌘N | Nuevo archivo LaTeX | ⌘2 | PDF |
 | ⌘O | Abrir | ⌘3 | Texto limpio |
 | ⌘S | Guardar | ⌘4 | Mostrar u ocultar el editor |
 | ⇧⌘S | Duplicar | ⌥⌘4 | Mostrar u ocultar la vista previa |
@@ -362,7 +435,9 @@ La copia en UTF-8 respeta los comentarios, el código literal y las fórmulas.
 |---|---|
 | Caracteres raros | En la barra inferior, «Volver a abrir con» y otra codificación |
 | «… no existe en …: así no se puede guardar» | Pulsa «Convertir a UTF-8» en el aviso |
-| «Falta X.sty en tu instalación de TeX» | Ejecuta la orden `tlmgr` que muestra la app y pulsa «Reintentar». Lleva `sudo` solo si la carpeta de TeX Live pertenece a root |
+| «No se encuentra pdflatex» | No hay TeX: ver [Instalar TeX](#instalar-tex) |
+| «Falta X.sty en tu instalación de TeX» | Ejecuta las órdenes `tlmgr` que muestra la app y pulsa «Reintentar». Más casos en [Instalar paquetes que faltan](#instalar-paquetes-que-faltan) |
+| «Falta Biber…», o el PDF sale sin bibliografía | Ver [Instalar Biber](#instalar-biber) |
 | «Guarda el documento para compilarlo» | Un documento nuevo necesita una carpeta: guárdalo con ⌘S |
 | «Este fichero es un fragmento sin `\begin{document}`» | Para el PDF, abre el documento principal |
 | «La compilación se ha detenido tras 2 minutos» | TeX no terminaba. Mira si hay un bucle en las macros |

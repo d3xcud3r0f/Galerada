@@ -4,6 +4,14 @@
 
 What changed in each version, newest first. Download the latest from the [README](README.en.md#download), and any of them from [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
+## 2.3 · 25 December 2026
+
+- Completion in Markdown: code block languages, callouts, links to headings, files and images from the document’s folder, footnotes, and LaTeX commands in formulas.
+- If Biber is missing, the app says so, with the command to install it. Before, the PDF had no bibliography and no explanation.
+- When a TeX package is missing, the commands the app shows first update `tlmgr`, which otherwise refused to install it.
+- The manual explains step by step how to install TeX, missing packages and Biber.
+- In the File menu, **New Markdown File** and **New LaTeX File** say what each one creates.
+
 ## 2.2 · 24 December 2026
 
 - Security: each LaTeX document compiles with its own TeX caches, emptied when it is opened. Nothing one leaves behind affects another.

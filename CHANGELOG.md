@@ -4,6 +4,14 @@
 
 Lo nuevo en cada versión, de la más reciente a la primera. La última se descarga desde el [README](README.md#descargar), y todas en [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
+## 2.3 · 25 de diciembre de 2026
+
+- Autocompletado en Markdown: lenguajes de los bloques de código, bloques destacados, enlaces a títulos, ficheros e imágenes de la carpeta del documento, notas al pie y comandos de LaTeX en las fórmulas.
+- Si falta Biber, la app lo dice, con la orden para instalarlo. Antes, el PDF salía sin bibliografía y sin explicación.
+- Cuando falta un paquete de TeX, las órdenes que muestra la app ponen antes al día `tlmgr`, que si no se negaba a instalarlo.
+- El manual explica paso a paso cómo instalar TeX, los paquetes que falten y Biber.
+- En el menú Archivo, **Nuevo archivo Markdown** y **Nuevo archivo LaTeX** dicen qué crea cada uno.
+
 ## 2.2 · 24 de diciembre de 2026
 
 - Seguridad: cada documento LaTeX compila con sus propias cachés de TeX, que se vacían al abrirlo. Lo que deje uno no afecta a otro.

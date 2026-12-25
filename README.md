@@ -25,8 +25,8 @@ resultado compuesto a la derecha, como en una galerada de imprenta. Funciona sin
 
 ## Descargar
 
-**[Descargar Galerada 2.2](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.2/Galerada-2.2.dmg)**
-(`Galerada-2.2.dmg`). Lo nuevo de cada versión, en [Novedades](CHANGELOG.md); todas las descargas,
+**[Descargar Galerada 2.3](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.3/Galerada-2.3.dmg)**
+(`Galerada-2.3.dmg`). Lo nuevo de cada versión, en [Novedades](CHANGELOG.md); todas las descargas,
 en [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
 | Equipo | Sistema |
@@ -34,8 +34,23 @@ en [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 | Mac con Apple Silicon (M1 y posteriores) | macOS 15 Sequoia o posterior |
 | Mac con Intel | macOS 15 Sequoia a macOS 26 Tahoe, el último que Apple publica para Intel |
 
-El PDF de LaTeX necesita una distribución TeX: [MacTeX](https://tug.org/mactex/) o BasicTeX
-(`brew install --cask basictex`). Markdown y la vista de LaTeX funcionan sin ella.
+### Qué hay que instalar además
+
+| Para usar | Hace falta |
+|---|---|
+| Markdown, con fórmulas y código en color | Nada más |
+| La vista de LaTeX y el texto limpio | Nada más |
+| El **PDF de LaTeX** | Una distribución **TeX**, gratuita, que se instala aparte |
+
+Para el PDF, elige una:
+
+| Distribución | Tamaño | Qué trae | Cómo se instala |
+|---|---|---|---|
+| **MacTeX** | Varios GB | Casi todos los paquetes, y Biber | [tug.org/mactex](https://tug.org/mactex/) o `brew install --cask mactex-no-gui` |
+| **BasicTeX** | Unos 400 MB | Lo básico: faltarán paquetes en muchos documentos | [tug.org/mactex/morepackages.html](https://tug.org/mactex/morepackages.html) o `brew install --cask basictex` |
+
+Si a un documento le falta un paquete, Galerada dice cuál y las órdenes para instalarlo. El manual explica
+[cómo instalar TeX, los paquetes y Biber](MANUAL.md#instalar-tex) paso a paso.
 
 ## Instalar
 
