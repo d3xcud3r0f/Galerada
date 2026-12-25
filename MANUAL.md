@@ -289,7 +289,7 @@ del documento principal.
 
 ## Modo PDF en detalle
 
-Necesita una distribución TeX: ver [Instalar TeX](#instalar-tex).
+Necesita TeX: lo trae la edición de Galerada con TeX, o se instala aparte. Ver [Instalar TeX](#instalar-tex).
 
 El motor se elige solo: el que indique `% !TEX program = …`; si no, LuaLaTeX cuando hay código Lua,
 XeLaTeX cuando se usan `fontspec` o similares, y pdfLaTeX en el resto. BibTeX o Biber y las pasadas
@@ -305,7 +305,20 @@ documento. Esa caché se puede borrar sin riesgo.
 
 ### Instalar TeX
 
-Solo hace falta para el modo PDF. Lo demás funciona sin instalar nada.
+Solo hace falta para el modo PDF, y solo si tu Galerada no lo trae. Lo demás funciona sin instalar nada.
+
+**La edición con TeX no necesita nada más.** Para saber cuál tienes, mira **Galerada > Acerca de Galerada**: la
+que lo trae dice «Incluye una copia reducida de TeX Live». Para cambiar de edición, descarga la otra y sustituye
+la app.
+
+| Edición con TeX | |
+|---|---|
+| Qué trae | pdfLaTeX, XeLaTeX, LuaLaTeX, BibTeX, Biber y casi 4.000 paquetes: los de uso general, y las clases de las principales editoriales y de muchas universidades |
+| Idiomas | Español, inglés, francés, alemán, italiano, portugués y otros europeos. Chino, japonés y coreano, con XeLaTeX o LuaLaTeX; griego y cirílico, también mejor con ellos |
+| Si además tienes tu propio TeX | Usa el tuyo primero, y el suyo cuando al tuyo le falta un paquete o Biber |
+| Si no trae un paquete | Descárgalo de [CTAN](https://ctan.org/) y pon sus ficheros junto al documento o en `~/Library/texmf/tex/latex`, o instala MacTeX |
+
+Para la otra edición, sigue estos pasos.
 
 **1. Elige una distribución.** Las dos son gratuitas y piden la contraseña de administrador:
 
@@ -435,14 +448,15 @@ La copia en UTF-8 respeta los comentarios, el código literal y las fórmulas.
 |---|---|
 | Caracteres raros | En la barra inferior, «Volver a abrir con» y otra codificación |
 | «… no existe en …: así no se puede guardar» | Pulsa «Convertir a UTF-8» en el aviso |
-| «No se encuentra pdflatex» | No hay TeX: ver [Instalar TeX](#instalar-tex) |
+| «No se encuentra pdflatex» | No hay TeX: descarga la edición que lo trae o ve a [Instalar TeX](#instalar-tex) |
+| «X.sty no está en el TeX que incluye Galerada» | Pon el fichero junto al documento o en `~/Library/texmf/tex/latex`, o instala MacTeX |
 | «Falta X.sty en tu instalación de TeX» | Ejecuta las órdenes `tlmgr` que muestra la app y pulsa «Reintentar». Más casos en [Instalar paquetes que faltan](#instalar-paquetes-que-faltan) |
 | «Falta Biber…», o el PDF sale sin bibliografía | Ver [Instalar Biber](#instalar-biber) |
 | «Guarda el documento para compilarlo» | Un documento nuevo necesita una carpeta: guárdalo con ⌘S |
 | «Este fichero es un fragmento sin `\begin{document}`» | Para el PDF, abre el documento principal |
 | «La compilación se ha detenido tras 2 minutos» | TeX no terminaba. Mira si hay un bucle en las macros |
 | El PDF no encuentra un fichero que sí existe | TeX no lee otras carpetas de tu carpeta personal, tampoco mediante enlaces simbólicos. Pon el fichero en la carpeta del documento o en su repositorio Git; los `.bib` y `.sty` comunes, en `~/Library/texmf` |
-| El primer PDF tarda | TeX está generando las fuentes; ocurre una sola vez |
+| El primer PDF tarda | TeX está generando las fuentes, o macOS está revisando los programas de TeX; ocurre una sola vez |
 | Una fórmula aparece como código en rojo | KaTeX no la admite. Pasa el cursor para ver el motivo o usa ⌘2 |
 | Falta una imagen EPS | macOS ya no la interpreta. Conviértela a PDF o usa ⌘2 |
 | Mientras escribes `\ref{` la Vista muestra «??» | Normal: la llave sin cerrar se come el resto. Se arregla al cerrarla |

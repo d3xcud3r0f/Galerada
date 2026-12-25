@@ -117,3 +117,9 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## TeX Live
+
+Solo en la edición con TeX: una copia reducida de [TeX Live](https://tug.org/texlive/). Los paquetes y sus licencias están dentro de la app, en `Contents/Resources/TeX` (`README.Galerada.txt`, `PACKAGES.txt` y `licenses`). El código fuente se publica junto a la descarga, en `Galerada-TeX-sources.tar`.
+
+Only in the edition with TeX: a reduced copy of [TeX Live](https://tug.org/texlive/). The packages and their licenses are inside the app, in `Contents/Resources/TeX` (`README.Galerada.txt`, `PACKAGES.txt` and `licenses`). The source code is published next to the download, in `Galerada-TeX-sources.tar`.

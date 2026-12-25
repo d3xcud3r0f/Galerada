@@ -4,6 +4,12 @@
 
 Lo nuevo en cada versión, de la más reciente a la primera. La última se descarga desde el [README](README.md#descargar), y todas en [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
+## 2.4 · 25 de diciembre de 2026
+
+- Nueva edición con TeX incluido: hace el PDF de LaTeX sin instalar nada más. Trae pdfLaTeX, XeLaTeX, LuaLaTeX, BibTeX, Biber y casi 4.000 paquetes, con las clases de IEEE, Elsevier, Springer, ACM y APA. La edición de siempre sigue disponible.
+- Si ya tienes TeX, esa edición usa el tuyo primero, y el suyo cuando al tuyo le falta un paquete o Biber.
+- La app ya no contiene rutas del Mac en el que se compiló.
+
 ## 2.3 · 25 de diciembre de 2026
 
 - Autocompletado en Markdown: lenguajes de los bloques de código, bloques destacados, enlaces a títulos, ficheros e imágenes de la carpeta del documento, notas al pie y comandos de LaTeX en las fórmulas.

@@ -289,7 +289,7 @@ document's macros.
 
 ## PDF mode in detail
 
-It needs a TeX distribution: see [Installing TeX](#installing-tex).
+It needs TeX: the edition of Galerada with TeX brings it, or you install it separately. See [Installing TeX](#installing-tex).
 
 The engine is chosen automatically: the one `% !TEX program = …` names; otherwise LuaLaTeX when there is
 Lua code, XeLaTeX when `fontspec` or similar is used, and pdfLaTeX for the rest. BibTeX or Biber and the
@@ -305,7 +305,21 @@ cache can be deleted safely.
 
 ### Installing TeX
 
-Only PDF mode needs it. Everything else works without installing anything.
+Only PDF mode needs it, and only if your Galerada does not bring it. Everything else works without installing
+anything.
+
+**The edition with TeX needs nothing else.** To find out which one you have, look at **Galerada > About
+Galerada**: the one that brings it says “Includes a reduced copy of TeX Live”. To switch editions, download the
+other one and replace the app.
+
+| Edition with TeX | |
+|---|---|
+| What it brings | pdfLaTeX, XeLaTeX, LuaLaTeX, BibTeX, Biber and almost 4,000 packages: those of general use, and the classes of the main publishers and of many universities |
+| Languages | English, Spanish, French, German, Italian, Portuguese and other European ones. Chinese, Japanese and Korean, with XeLaTeX or LuaLaTeX; Greek and Cyrillic, better with them too |
+| If you also have your own TeX | It uses yours first, and its own when yours lacks a package or Biber |
+| If it does not bring a package | Download it from [CTAN](https://ctan.org/) and put its files next to the document or in `~/Library/texmf/tex/latex`, or install MacTeX |
+
+For the other edition, follow these steps.
 
 **1. Choose a distribution.** Both are free and ask for the administrator password:
 
@@ -436,14 +450,15 @@ The UTF-8 copy leaves comments, verbatim code and formulas untouched.
 |---|---|
 | Garbled characters | In the bottom bar, Reopen With and another encoding |
 | “… can’t be written in …, so the file can’t be saved.” | Click Convert to UTF-8 in the warning |
-| “pdflatex can’t be found” | There is no TeX: see [Installing TeX](#installing-tex) |
+| “pdflatex can’t be found” | There is no TeX: download the edition that brings it, or see [Installing TeX](#installing-tex) |
+| “X.sty is not in the TeX that comes with Galerada” | Put the file next to the document or in `~/Library/texmf/tex/latex`, or install MacTeX |
 | “X.sty is missing from your TeX installation” | Run the `tlmgr` commands the app shows and click **Retry**. More cases in [Installing missing packages](#installing-missing-packages) |
 | “Biber… is missing”, or the PDF has no bibliography | See [Installing Biber](#installing-biber) |
 | “Save the document to compile it” | A new document needs a folder: save it with ⌘S |
 | “This file is a fragment without `\begin{document}`” | For the PDF, open the main document |
 | “Compilation stopped after 2 minutes” | TeX did not finish. Check the macros for a loop |
 | The PDF cannot find a file that does exist | TeX does not read other folders in your home folder, not even through symbolic links. Put the file in the document's folder or its Git repository; shared `.bib` and `.sty` files, in `~/Library/texmf` |
-| The first PDF takes a while | TeX is generating its fonts; it happens only once |
+| The first PDF takes a while | TeX is generating its fonts, or macOS is checking the TeX programs; it happens only once |
 | A formula shows as red code | KaTeX does not support it. Hover over it to see why, or use ⌘2 |
 | An EPS image is missing | macOS no longer reads EPS. Convert it to PDF or use ⌘2 |
 | While you type `\ref{` the preview shows “??” | Normal: the unclosed brace swallows the rest. It is fixed when you close it |

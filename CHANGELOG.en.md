@@ -4,6 +4,12 @@
 
 What changed in each version, newest first. Download the latest from the [README](README.en.md#download), and any of them from [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
+## 2.4 · 25 December 2026
+
+- New edition with TeX included: it makes the LaTeX PDF without installing anything else. It brings pdfLaTeX, XeLaTeX, LuaLaTeX, BibTeX, Biber and almost 4,000 packages, with the classes of IEEE, Elsevier, Springer, ACM and APA. The usual edition is still available.
+- If you already have TeX, that edition uses yours first, and its own when yours lacks a package or Biber.
+- The app no longer contains paths of the Mac it was built on.
+
 ## 2.3 · 25 December 2026
 
 - Completion in Markdown: code block languages, callouts, links to headings, files and images from the document’s folder, footnotes, and LaTeX commands in formulas.

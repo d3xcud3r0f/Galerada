@@ -16,7 +16,7 @@ typeset result on the right, like a printer's galley proof (*galerada* in Spanis
   changes its class; it applies font, size, color, headings, lists, tables, formulas, figures, code by
   language or callouts, and adds any missing `\usepackage`. Go to jumps to sections, figures, tables,
   formulas, code, labels or to-dos.
-- **Full LaTeX:** completion of commands, environments, `\ref` and `\cite`. The exact PDF from your TeX,
+- **Full LaTeX:** completion of commands, environments, `\ref` and `\cite`. The exact PDF from TeX,
   recompiled automatically, with two-way SyncTeX. Errors take you to their line.
 - **Encodings:** UTF-8, UTF-16, Windows-1252, Mac OS Roman and more. Repairs garbled text
   (&Atilde;&iexcl; → á) and keeps the original encoding on save.
@@ -25,9 +25,16 @@ typeset result on the right, like a printer's galley proof (*galerada* in Spanis
 
 ## Download
 
-**[Download Galerada 2.3](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.3/Galerada-2.3.dmg)**
-(`Galerada-2.3.dmg`). What changed in each version is in [What’s new](CHANGELOG.en.md); every
-download is in [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
+There are two editions of the same app. The only difference is whether they carry **TeX**, the program that
+makes the LaTeX PDF:
+
+| Edition | Download | Installed | Choose it if… |
+|---|---|---|---|
+| **[Galerada 2.4 with TeX](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.4/Galerada-2.4-TeX.dmg)** | 553 MB | 1.1 GB | You want the LaTeX PDF **without installing anything else** |
+| **[Galerada 2.4](https://github.com/d3xcud3r0f/Galerada/releases/download/v2.4/Galerada-2.4.dmg)** | 7 MB | About 12 MB | You only use Markdown, or already have TeX |
+
+What changed in each version is in [What’s new](CHANGELOG.en.md); every download is in
+[Releases](https://github.com/d3xcud3r0f/Galerada/releases). To switch editions, replace the app.
 
 | Mac | System |
 |---|---|
@@ -36,25 +43,30 @@ download is in [Releases](https://github.com/d3xcud3r0f/Galerada/releases).
 
 ### What else you need to install
 
-| To use | You need |
-|---|---|
-| Markdown, with formulas and colored code | Nothing else |
-| The LaTeX preview and clean text | Nothing else |
-| The **LaTeX PDF** | A **TeX** distribution, free and installed separately |
+| To use | With TeX | Without TeX |
+|---|---|---|
+| Markdown, with formulas and colored code | Nothing else | Nothing else |
+| The LaTeX preview and clean text | Nothing else | Nothing else |
+| The **LaTeX PDF** | Nothing else | A **TeX** distribution, free and installed separately |
 
-For the PDF, choose one:
+The edition with TeX brings pdfLaTeX, XeLaTeX, LuaLaTeX, BibTeX, Biber and almost 4,000 packages: those of
+general use, the classes of the main publishers (IEEE, Elsevier, Springer, ACM, APA…) and many of
+universities, in English, Spanish, French, German, Italian, Portuguese and other European languages. If you
+already have TeX, Galerada uses yours first, and its own only when yours lacks something.
+
+With the edition without TeX, choose one of these distributions for the PDF:
 
 | Distribution | Size | What it brings | How to install it |
 |---|---|---|---|
 | **MacTeX** | Several GB | Almost every package, and Biber | [tug.org/mactex](https://tug.org/mactex/) or `brew install --cask mactex-no-gui` |
 | **BasicTeX** | About 400 MB | The basics: many documents will need more packages | [tug.org/mactex/morepackages.html](https://tug.org/mactex/morepackages.html) or `brew install --cask basictex` |
 
-If a document needs a missing package, Galerada names it and gives the commands to install it. The manual
-explains [how to install TeX, packages and Biber](MANUAL.en.md#installing-tex) step by step.
+If a document needs a missing package, Galerada names it and says how to get it. The manual explains
+[how to install TeX, packages and Biber](MANUAL.en.md#installing-tex) step by step.
 
 ## Install
 
-1. Open the `.dmg` and drag **Galerada** onto the **Applications** folder.
+1. Open the `.dmg` you downloaded and drag **Galerada** onto the **Applications** folder.
 2. Open Galerada from Applications. The first time, macOS blocks it (see below).
 
 ### First launch: “Galerada” Not Opened
@@ -75,7 +87,7 @@ xattr -dr com.apple.quarantine /Applications/Galerada.app
 
 ### Verify the download
 
-Each release publishes the SHA-256 checksum of the `.dmg`. It must match the one this prints:
+Each release publishes the SHA-256 checksum of each `.dmg`. It must match the one this prints:
 
 ```bash
 shasum -a 256 ~/Downloads/Galerada-*.dmg
